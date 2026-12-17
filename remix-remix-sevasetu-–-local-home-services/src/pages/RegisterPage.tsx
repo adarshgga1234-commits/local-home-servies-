@@ -33,6 +33,7 @@ import {
   WORKING_DAYS,
 } from '../data/seedCatalog';
 import type { BusinessProviderType } from '../types';
+import { withAppBase } from '../utils/routes';
 import { isValidIndianPincode } from '../utils/location';
 import {
   MAX_WORK_PHOTOS,
@@ -2468,7 +2469,7 @@ export function RegisterPage({ defaultPro = false }: { defaultPro?: boolean }) {
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
           Already have an account?{' '}
           <a
-            href="/login"
+            href={withAppBase('/login')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/login');

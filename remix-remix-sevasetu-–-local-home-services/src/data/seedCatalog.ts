@@ -1,5 +1,6 @@
 import type { BusinessProviderType, Category, ProviderPublic, Review, ServiceItem } from '../types';
 import { DEMO_PROVIDERS_SEED, DEMO_REVIEWS_SEED } from './demoProvidersSeed';
+import { withAppBase } from '../utils/routes';
 
 export const CITY_NAME = 'Delhi';
 
@@ -53,22 +54,22 @@ export const BUSINESS_PROVIDER_TYPES: BusinessProviderType[] = [
 ];
 
 const IMG = {
-  salonWomen: '/src/assets/images/svc_salon_women_1797464813350.jpg',
-  nailsTherapy: '/src/assets/images/svc_nails_therapy_1797464812063.jpg',
-  salonMen: '/src/assets/images/svc_salon_men_1797464811961.jpg',
-  pestClean: '/src/assets/images/svc_pest_clean_1797464811873.jpg',
-  wallPainting: '/src/assets/images/svc_wall_painting_1797464812831.jpg',
-  acWork: '/src/assets/images/hero_tech_work_1797464811694.jpg',
-  acHero: '/src/assets/images/hero_home_services_1797324464335.jpg',
-  electrician: '/src/assets/images/cat_electrician_pro_1797324465692.jpg',
-  plumber: '/src/assets/images/cat_plumber_clean_1797324466537.jpg',
-  homeClean: '/src/assets/images/cat_home_cleaning_1797324465598.jpg',
-  fanRepair: '/src/assets/images/svc_fan_repair_1797464096714.jpg',
-  applianceRepair: '/src/assets/images/svc_appliance_repair_1797464097658.jpg',
-  paintingCarpentry: '/src/assets/images/svc_painting_carpentry_1797464099203.jpg',
-  portraitOne: '/src/assets/images/provider_portrait_one_1797324466418.jpg',
-  portraitTwo: '/src/assets/images/provider_portrait_two_1797324468199.jpg',
-  heroWorker: '/src/assets/images/hero_service_worker_1797464098308.jpg',
+  salonWomen: withAppBase('/src/assets/images/svc_salon_women_1797464813350.jpg'),
+  nailsTherapy: withAppBase('/src/assets/images/svc_nails_therapy_1797464812063.jpg'),
+  salonMen: withAppBase('/src/assets/images/svc_salon_men_1797464811961.jpg'),
+  pestClean: withAppBase('/src/assets/images/svc_pest_clean_1797464811873.jpg'),
+  wallPainting: withAppBase('/src/assets/images/svc_wall_painting_1797464812831.jpg'),
+  acWork: withAppBase('/src/assets/images/hero_tech_work_1797464811694.jpg'),
+  acHero: withAppBase('/src/assets/images/hero_home_services_1797324464335.jpg'),
+  electrician: withAppBase('/src/assets/images/cat_electrician_pro_1797324465692.jpg'),
+  plumber: withAppBase('/src/assets/images/cat_plumber_clean_1797324466537.jpg'),
+  homeClean: withAppBase('/src/assets/images/cat_home_cleaning_1797324465598.jpg'),
+  fanRepair: withAppBase('/src/assets/images/svc_fan_repair_1797464096714.jpg'),
+  applianceRepair: withAppBase('/src/assets/images/svc_appliance_repair_1797464097658.jpg'),
+  paintingCarpentry: withAppBase('/src/assets/images/svc_painting_carpentry_1797464099203.jpg'),
+  portraitOne: withAppBase('/src/assets/images/provider_portrait_one_1797324468199.jpg'),
+  portraitTwo: withAppBase('/src/assets/images/provider_portrait_two_1797324468199.jpg'),
+  heroWorker: withAppBase('/src/assets/images/hero_service_worker_1797464098308.jpg'),
 };
 
 // Slug aliases so historical links or tests map seamlessly to the 26 canonical categories

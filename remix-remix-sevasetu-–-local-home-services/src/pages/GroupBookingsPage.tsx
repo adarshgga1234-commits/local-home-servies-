@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Copy, Loader2, Percent, Plus, ShieldCheck, Users, XCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { withAppBase } from '../utils/routes';
 import { TIME_SLOTS } from '../data/seedCatalog';
 import type { GroupBooking, GroupBookingTier } from '../types';
 import { getLocalDateString } from '../utils/validation';
@@ -164,7 +165,7 @@ export function GroupBookingsPage() {
   };
 
   const copyShareLink = (code: string) => {
-    const shareUrl = `${window.location.origin}/group-bookings?code=${encodeURIComponent(code)}`;
+    const shareUrl = `${window.location.origin}${withAppBase(`/group-bookings?code=${encodeURIComponent(code)}`)}`;
     void navigator.clipboard?.writeText(shareUrl);
     pushToast('success', `Shareable link copied (${code})!`);
   };

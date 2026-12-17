@@ -18,6 +18,7 @@ import {
   normalizeIndianPhone,
   validateLoginIdentifier,
 } from '../utils/validation';
+import { withAppBase } from '../utils/routes';
 
 export function AuthModal() {
   const {
@@ -788,7 +789,7 @@ export function AuthModal() {
                 <span>
                   I agree to the{' '}
                   <a
-                    href="/terms"
+                    href={withAppBase('/terms')}
                     onClick={(e) => {
                       e.preventDefault();
                       closeAuthModal();
@@ -800,7 +801,7 @@ export function AuthModal() {
                   </a>{' '}
                   and{' '}
                   <a
-                    href="/privacy"
+                    href={withAppBase('/privacy')}
                     onClick={(e) => {
                       e.preventDefault();
                       closeAuthModal();

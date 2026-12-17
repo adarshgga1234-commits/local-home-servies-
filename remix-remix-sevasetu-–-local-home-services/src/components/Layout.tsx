@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { buildWhatsAppLink } from '../utils/validation';
+import { withAppBase } from '../utils/routes';
 import { AuthModal } from './AuthModal';
 import { CitySelectionModal } from './CitySelectionModal';
 import { VoiceInputButton } from './VoiceInputButton';
@@ -103,7 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-4 min-w-0">
               <a
-                href="/"
+                href={withAppBase('/')}
                 onClick={(e) => {
                   e.preventDefault();
                   handleNav('/');
@@ -156,7 +157,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <footer className="shrink-0 bg-slate-950 text-slate-400 border-t border-slate-800/80 py-2.5 px-4 flex items-center justify-between gap-4 text-xs">
           <span>© {new Date().getFullYear()} Service Company. All rights reserved.</span>
           <a
-            href="/admin"
+            href={withAppBase('/admin')}
             onClick={(e) => {
               e.preventDefault();
               handleNav('/admin');
@@ -206,7 +207,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-5 min-w-0">
             <a
-              href={user ? '/home' : '/'}
+              href={withAppBase(user ? '/home' : '/')}
               onClick={(e) => {
                 e.preventDefault();
                 handleNav(user ? '/home' : '/');
@@ -603,7 +604,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <a
-                  href="/about"
+                  href={withAppBase('/about')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/about');
@@ -615,7 +616,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/terms"
+                  href={withAppBase('/terms')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/terms');
@@ -627,7 +628,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/privacy"
+                  href={withAppBase('/privacy')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/privacy');
@@ -639,7 +640,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href={withAppBase('/contact')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/contact');
@@ -657,7 +658,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <a
-                  href="/services"
+                  href={withAppBase('/services')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/services');
@@ -669,7 +670,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/book"
+                  href={withAppBase('/book')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/book');
@@ -681,7 +682,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/my-bookings"
+                  href={withAppBase('/my-bookings')}
                   onClick={(e) => {
                     e.preventDefault();
                     if (user) handleNav('/my-bookings');
@@ -694,7 +695,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/emergency"
+                  href={withAppBase('/emergency')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/emergency');
@@ -706,7 +707,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/quotes"
+                  href={withAppBase('/quotes')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/quotes');
@@ -718,7 +719,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/society"
+                  href={withAppBase('/society')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/society');
@@ -730,7 +731,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/group-bookings"
+                  href={withAppBase('/group-bookings')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/group-bookings');
@@ -757,7 +758,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <a
-                  href="/become-provider"
+                  href={withAppBase('/become-provider')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/become-provider');
@@ -769,7 +770,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <a
-                  href="/admin"
+                  href={withAppBase('/admin')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNav('/admin');

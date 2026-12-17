@@ -20,6 +20,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { withAppBase } from '../utils/routes';
 import { resolveCategorySlug } from '../data/seedCatalog';
 import type { ProviderPassportSummary } from '../types';
 import { downloadSkillPassportPdf } from '../utils/passportPdf';
@@ -265,7 +266,7 @@ export function ProviderProfilePage({ providerId }: { providerId: string }) {
                   onClick={async () => {
                     setDownloadingPdf(true);
                     try {
-                      const profileUrl = `${window.location.origin}/provider/${encodeURIComponent(provider.uid)}`;
+                      const profileUrl = `${window.location.origin}${withAppBase(`/provider/${encodeURIComponent(provider.uid)}`)}`;
                       await downloadSkillPassportPdf(provider, passport, profileUrl);
                       pushToast('success', 'Skill Passport PDF downloaded.');
                     } catch (err) {

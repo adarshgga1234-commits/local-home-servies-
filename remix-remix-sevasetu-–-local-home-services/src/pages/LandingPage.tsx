@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { withAppBase } from '../utils/routes';
 
 /**
  * Single-viewport landing page for logged-out visitors with Login, Sign up,
@@ -15,7 +16,7 @@ export function LandingPage() {
       className="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-slate-900"
     >
       <img
-        src="/src/assets/images/hero_service_worker_1797464098308.jpg"
+        src={withAppBase('/src/assets/images/hero_service_worker_1797464098308.jpg')}
         alt="Service Company uniformed technician wearing a protective mask and holding a Service Company tool bag"
         loading="eager"
         decoding="async"

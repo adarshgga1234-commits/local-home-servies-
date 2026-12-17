@@ -3,6 +3,7 @@ import { ArrowLeft, KeyRound, Loader2, Lock, Mail } from 'lucide-react';
 import { PasswordField } from '../components/PasswordField';
 import { useApp } from '../context/AppContext';
 import { isValidEmail, validateLoginIdentifier } from '../utils/validation';
+import { withAppBase } from '../utils/routes';
 
 export function LoginPage() {
   const { route, t, navigate, loginWithCredentials, loginWithGoogle, pushToast } = useApp();
@@ -365,7 +366,7 @@ export function LoginPage() {
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
           New to Service Company?{' '}
           <a
-            href="/register"
+            href={withAppBase('/register')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/register');

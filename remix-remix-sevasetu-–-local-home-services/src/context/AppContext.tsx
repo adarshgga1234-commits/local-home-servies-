@@ -72,6 +72,7 @@ import {
   normalizeIndianPhone,
   sanitizeText,
 } from '../utils/validation';
+import { getAppRoute, withAppBase } from '../utils/routes';
 
 const ADMIN_EMAIL = 'adarshgga1234@gmail.com';
 const SC_ACCESS_TOKEN_KEY = 'sc_access_token';
@@ -341,7 +342,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return 'light';
   });
 
-  const [route, setRoute] = useState<string>(() => window.location.pathname + window.location.search);
+  const [route, setRoute] = useState<string>(getAppRoute);
   const [loading, setLoading] = useState<boolean>(true);
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<'firebase' | 'server' | null>(() =>
@@ -509,15 +510,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const navigate = useCallback((to: string) => {
-    if (to !== window.location.pathname + window.location.search) {
-      window.history.pushState({}, '', to);
+    const appPath = withAppBase(to);
+    if (appPath !== window.location.pathname + window.location.search) {
+      window.history.pushState({}, '', appPath);
     }
     setRoute(to);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    const onPopState = () => setRoute(window.location.pathname + window.location.search);
+    const onPopState = () => setRoute(getAppRoute());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
