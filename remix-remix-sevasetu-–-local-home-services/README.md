@@ -108,7 +108,7 @@ npm run dev
 
 ## GitHub Pages
 
-The `Deploy GitHub Pages` workflow builds the frontend from this directory and publishes it at `https://adarshgga1234-commits.github.io/local-home-servies-/`. GitHub Pages serves static files only; Express API features such as sign-in, bookings, uploads, and live tracking need the backend hosted separately.
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The `Deploy GitHub Pages` workflow builds the frontend from this directory and publishes it at `https://adarshgga1234-commits.github.io/local-home-servies-/`. GitHub Pages serves static files only; Express API features such as sign-in, bookings, uploads, and live tracking need the backend hosted separately.
 
 Run tests, Firestore rules verification, and production build checks:
 
