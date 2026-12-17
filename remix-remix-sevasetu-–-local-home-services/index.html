@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Company – Home Services at Your Doorstep Across India</title>
+    <meta
+      name="description"
+      content="Book verified AC repair technicians, electricians, plumbers, fan repair, appliance repair, home cleaning, painting, and carpentry services with transparent pricing."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Service Company" />
+    <meta property="og:title" content="Service Company – Home Services at Your Doorstep" />
+    <meta
+      property="og:description"
+      content="Book verified plumbers, electricians, AC technicians, home cleaners, painters, and carpenters at transparent prices across India."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Service Company – Home Services at Your Doorstep" />
+    <meta
+      name="twitter:description"
+      content="Book verified plumbers, electricians, AC technicians, home cleaners, and appliance experts at transparent prices."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://servicecompany.in/#business",
+            "name": "Service Company",
+            "description": "Trusted local marketplace for AC repair, electrical, plumbing, fan repair, appliance repair, home cleaning, painting, and carpentry services across India.",
+            "priceRange": "₹179 - ₹4999",
+            "telephone": "+91-98260-00000",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IN"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "openingHours": "Mo-Su 07:00-21:00"
+          },
+          {
+            "@type": "Service",
+            "serviceType": "Home Repair & Maintenance Services",
+            "provider": {
+              "@id": "https://servicecompany.in/#business"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Home Service Categories",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AC Repair & Jet Service" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrician & Fan Repair" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plumber & Pipe Leak Repair" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Appliance Repair" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Home Cleaning, Painting & Carpentry" } }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

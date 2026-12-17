@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII, role assignment, and verified address details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["customer", "provider", "admin"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phoneVerified": { "type": "boolean" },
+        "houseNo": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "buildingName": { "type": "string", "maxLength": 120 },
+        "street": { "type": "string", "maxLength": 140 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "landmark": { "type": "string", "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "savedAddresses": { "type": "array", "description": "Up to 15 structured delivery addresses with coordinates" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "fullName", "phone", "email", "phoneVerified", "houseNo", "area", "city", "pincode", "createdAt", "updatedAt"]
+    },
+    "ProviderVerification": {
+      "title": "ProviderVerification",
+      "description": "Private provider KYC and ID proof reference restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idProofType": { "type": "string", "enum": ["Aadhaar", "PAN", "VoterID", "DrivingLicense"] },
+        "idProofRef": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "idProofType", "idProofRef", "submittedAt"]
+    },
+    "ProviderPublic": {
+      "title": "ProviderPublic",
+      "description": "Public service provider marketplace listing visible only after admin approval.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "photoUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "categories": { "type": "array", "description": "Max 10 category slugs" },
+        "skills": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "languages": { "type": "array", "description": "Max 10 languages spoken" },
+        "availability": { "type": "string", "enum": ["Today", "Tomorrow"] },
+        "distanceKm": { "type": "number" },
+        "workGallery": { "type": "array", "description": "Max 6 work gallery photo paths" },
+        "experienceYears": { "type": "number" },
+        "pricePerVisit": { "type": "number" },
+        "state": { "type": "string", "maxLength": 80 },
+        "cities": { "type": "array", "description": "Cities served by provider" },
+        "areas": { "type": "array", "description": "Max 15 service areas" },
+        "servicePincodes": { "type": "array", "description": "Serviceable 6-digit Indian pincodes" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "workingDays": { "type": "array", "description": "Max 7 working days" },
+        "workingHours": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "whatsappPhone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "lastReviewId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "blocked"] },
+        "isDemo": { "type": "boolean" },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "photoUrl", "categories", "skills", "experienceYears", "pricePerVisit", "areas", "workingDays", "workingHours", "whatsappPhone", "ratingAvg", "reviewCount", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Home service category definition managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nameHi": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "descriptionEn": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "descriptionHi": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "iconKey": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "group": { "type": "string", "enum": ["women", "men", "home"] },
+        "ratingAvg": { "type": "number" },
+        "basePrice": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameEn", "nameHi", "descriptionEn", "descriptionHi", "iconKey", "basePrice", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Specific bookable service item under a category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "titleHi": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "descriptionEn": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "descriptionHi": { "type": "string", "minLength": 4, "maxLength": 360 },
+        "price": { "type": "number" },
+        "durationMins": { "type": "number" },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "categoryId", "titleEn", "titleHi", "descriptionEn", "descriptionHi", "price", "durationMins", "popular", "active", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer service booking assigned to an approved provider.",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "providerPhone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "price": { "type": "number" },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "timeSlot": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 6 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "buildingName": { "type": "string", "maxLength": 120 },
+        "street": { "type": "string", "maxLength": 140 },
+        "landmark": { "type": "string", "maxLength": 120 },
+        "addressType": { "type": "string", "enum": ["Home", "Work", "Other"] },
+        "instructions": { "type": "string", "maxLength": 300 },
+        "customerLat": { "type": "number" },
+        "customerLng": { "type": "number" },
+        "providerLat": { "type": "number" },
+        "providerLng": { "type": "number" },
+        "providerLocationUpdatedAt": { "type": "string", "format": "date-time" },
+        "trackingActive": { "type": "boolean" },
+        "etaMinutes": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Completed", "Cancelled", "Rejected"] },
+        "liveStage": { "type": "string", "enum": ["Booking Confirmed", "Professional Assigned", "On the Way", "Service Started", "Completed"] },
+        "acceptedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "completionOtpVerified": { "type": "boolean" },
+        "paymentMethod": { "type": "string", "enum": ["online_upi", "online_card", "online_netbanking", "online_wallet", "pay_after_service"] },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Pending", "Pay on Visit"] },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "reviewed": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingCode", "customerId", "customerName", "customerPhone", "providerId", "providerName", "providerPhone", "serviceId", "serviceTitle", "categoryId", "price", "date", "timeSlot", "address", "area", "notes", "status", "reviewed", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and review tied 1:1 to a completed booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "providerId", "customerId", "customerName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolated to owner and admin."
+    },
+    "/users/{userId}/provider_private/{docId}": {
+      "schema": { "$ref": "#/entities/ProviderVerification" },
+      "description": "Private provider KYC ID proof metadata restricted to owner and admin."
+    },
+    "/providers_public/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderPublic" },
+      "description": "Public service provider profiles; only approved listings are visible to customers."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Service categories catalog managed by Super Admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Individual bookable services managed by Super Admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer bookings visible only to customer, assigned provider, and Super Admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews tied 1:1 to completed bookings."
+    }
+  }
+}

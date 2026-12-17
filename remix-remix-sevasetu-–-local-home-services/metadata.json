@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix SevaSetu – Local Home Services",
+  "description": "Book verified local plumbers, electricians, AC technicians, home cleaners, and appliance experts in your city with instant WhatsApp updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
